@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forró csoki, hideg nyomok</title>
+<style>
+:root{color-scheme:dark;--ivory:#fff3dc;--muted:#e3c9b8;--gold:#ffcf88;--edge:#90644f;--wine:#341923;--green:#204638}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ivory);font:1rem/1.5 system-ui,sans-serif;background:radial-gradient(ellipse at 50% -18%,#713e37 0%,#351c28 38%,#18141a 77%)}
+main{width:min(1080px,100%);margin:auto;padding:30px clamp(16px,4vw,48px) 36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:16px 0 22px;border-bottom:1px solid #d5a17155}
+.brand{font:700 clamp(1.3rem,3vw,2rem)/1.15 Georgia,serif;color:#ffe0a7;letter-spacing:-.02em}
+.brand small{display:block;color:var(--muted);font:600 .85rem/1.5 system-ui,sans-serif;margin-top:5px}
+.nav,.actions,.entry{display:flex;gap:9px;flex-wrap:wrap}
+button,input{font:inherit;border:1px solid var(--edge);border-radius:11px;padding:10px 15px;color:inherit;background:#291820;min-height:44px}
+button{cursor:pointer;transition:background .16s,border-color .16s}
+button:hover,button[aria-pressed=true]{border-color:var(--gold);background:#694139}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.primary{color:#2b1518;background:#ffcf88;border-color:#ffdcaa;font-weight:750}
+button.primary:hover{background:#ffe5b9}
+button:disabled{opacity:.64;cursor:default}
+.stage{position:relative;margin:26px 0 16px;padding:clamp(22px,5vw,52px);background:radial-gradient(ellipse at 50% 0,#82473865,transparent 58%),linear-gradient(135deg,#40202a,#281922);border:1px solid #a17255;border-radius:22px;box-shadow:0 20px 64px #0e090db0,inset 0 0 40px #27101a55}
+.stage:before{content:'';position:absolute;inset:8px;border:1px solid #ffcc9a2c;border-radius:15px;pointer-events:none}
+.stage:after{content:'';position:absolute;top:-2px;left:23%;right:23%;height:4px;background:linear-gradient(90deg,transparent,#ffd6a2,transparent);filter:drop-shadow(0 0 8px #ffc785);pointer-events:none}
+.label{margin:0;color:var(--gold);font-size:.92rem;font-weight:750;letter-spacing:.025em}
+h1{font:700 clamp(1.85rem,5vw,3.55rem)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0 20px;text-wrap:balance}
+blockquote{border-left:3px solid #e6a976;padding:4px 0 4px clamp(12px,3vw,25px);font:clamp(1.2rem,2.65vw,1.9rem)/1.35 Georgia,serif;margin:20px 0 25px;white-space:pre-line}
+.muted{color:var(--muted)}
+.answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.answer{min-height:64px;text-align:left;background:#321f27;overflow-wrap:anywhere}
+.answer[aria-pressed=true]{opacity:1;background:#6c4334}
+.answer.correct{border:2px solid #a8dfb7;background:var(--green);opacity:1}
+.answer.wrong{border:2px solid #eb9e9a;background:#5c2d33;opacity:1}
+.score{font-weight:750;color:var(--gold)}
+ul.score{list-style:none;padding:0;display:grid;gap:8px}
+ul.score li{background:#40252b;border:1px solid #946049;border-radius:10px;padding:8px 14px}
+.reward{display:table;border:1px solid #b7794b;background:#633f2e;border-radius:99px;color:#ffe3a2;padding:6px 13px;font-weight:750}
+.entry input{max-width:100%;flex:1}
+.progress{display:flex;gap:5px;margin-top:22px}
+.progress span{height:5px;flex:1;background:#65454b;border-radius:8px}
+.progress .done{background:#f8bf7b}
+.timer{display:table;margin:14px 0;padding:4px 16px;border:1px solid #b4865e;border-radius:11px;background:#282021;color:var(--gold);font:800 clamp(1.55rem,4vw,2.5rem)/1.4 system-ui;font-variant-numeric:tabular-nums}
+.timer.urgent{color:#ffb6a9;border-color:#ffb6a9;background:#58292c}
+.reveal-message{padding:10px 13px;border-left:3px solid #a8dfb7;background:#244737;color:#edfff0}
+body[data-view=screen] main{width:min(1400px,100%)}
+body[data-view=screen] blockquote{font-size:clamp(1.3rem,3.25vw,2.8rem)}
+body[data-view=team] main{width:min(670px,100%)}
+body[data-view=team] .stage{padding:24px}
+body[data-view=team] .answers{grid-template-columns:1fr}
+body[data-view=team] .answer{min-height:54px}
+@media(max-width:620px){main{padding-top:10px}header{gap:12px;padding-bottom:15px}.answers{grid-template-columns:1fr}.stage{margin-top:16px}.nav button{padding:8px 11px}.actions button{flex:1}}
+/* Holiday trim stays outside the reading area. */
+body{background:radial-gradient(ellipse at 50% 0,#1f6746 0%,#133b30 34%,#081d19 78%);overflow-x:hidden}
+main{position:relative;z-index:1;padding-top:22px}
+header{margin-top:24px;padding:14px 0 16px;border-color:#ffc65688}
+.brand{color:#fff3b8;text-shadow:0 2px #742033,0 3px 12px #fb1d4570;font-size:clamp(1.42rem,4vw,2.4rem)}
+.brand small{color:#fbe6af;text-shadow:none}
+.brand-mark{display:inline-block;margin-right:.26em}
+.garland{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-around;overflow:hidden;height:44px;pointer-events:none}
+.garland:before{content:'';position:absolute;inset:-12px -10px auto;height:22px;border-bottom:3px solid #082921;border-radius:0 0 48% 48%}
+.garland i{position:relative;margin-top:12px;width:10px;height:17px;border-radius:65% 65% 60% 60%;background:var(--bulb);box-shadow:0 0 8px 2px var(--bulb),0 0 20px var(--bulb);transform:rotate(var(--tilt));animation:twinkle 2.4s var(--delay) ease-in-out infinite alternate}
+.garland i:before{content:'';position:absolute;top:-4px;left:2px;width:6px;height:5px;border-radius:2px;background:#19372d}
+@keyframes twinkle{0%,22%{opacity:.63}75%,100%{opacity:1}}
+.snowfall{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snowfall span{position:absolute;top:-24px;left:var(--left);color:#fff8e9;opacity:.72;font-size:var(--size);animation:flake var(--speed) var(--delay) linear infinite}
+@keyframes flake{to{transform:translate(65px,calc(100vh + 50px)) rotate(330deg)}}
+.stage{border:6px solid transparent;background:radial-gradient(ellipse at 50% -18%,#653242,#381621 55%,#28121b) padding-box,repeating-linear-gradient(130deg,#fff3d4 0 11px,#b50d3d 11px 22px) border-box;box-shadow:0 18px 58px #050c08aa,0 0 26px #f8c26533}
+.stage:before{inset:5px;border:1px solid #e8bc7255}
+.stage:after{top:-16px;inset-inline:11%;height:8px;background:linear-gradient(90deg,transparent,#eeb351 20%,#fff5b9 50%,#eeb351 80%,transparent);filter:drop-shadow(0 0 5px #ffe0a3)}
+.festive-trim{height:28px;display:flex;justify-content:space-between;align-items:center;margin:-8px 0 10px;color:#ffd47d;font-size:1.55rem;pointer-events:none}
+.festive-trim span:nth-child(2){font-size:1.2rem;letter-spacing:.28em;color:#ffe4a0;text-shadow:0 0 12px #ffc55c}
+h1{color:#fff4d8;text-shadow:0 2px #6b1830}
+blockquote{border-color:#eebd69}
+button.primary{background:linear-gradient(#ffebaa,#ffbe64);border-color:#ffebbe;box-shadow:0 3px 0 #9e4f24}
+header button{background:#102e24}
+header button[aria-pressed=true]{background:#9e1d40}
+.timer{background:#173629;border-color:#ffce80;box-shadow:inset 0 0 0 2px #f5cb6b33;color:#fff4ae}
+.progress .done{background:#ffe0a0;box-shadow:0 0 8px #ffc45188}
+.reward{box-shadow:0 0 18px #ffa75855;background:#783b20}
+.cookie-icon{margin-right:.45em}
+@media(max-width:620px){main{padding-top:10px}header{margin-top:30px}.stage{border-width:5px}.festive-trim{margin-top:-6px}.garland i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.garland i,.snowfall span{animation:none}.snowfall{display:none}}
+ .lobby{text-align:center}.lobby-lead,.lobby-rules{max-width:62ch;margin:0 auto 16px}.lobby-lead{font:clamp(1.23rem,3vw,1.8rem)/1.4 Georgia,serif;color:#fff4d8}.lobby-rules{color:var(--muted)}.lobby .actions,.lobby .entry{justify-content:center;margin:15px auto 0}.lobby .entry{max-width:440px}.lobby>button{margin-top:12px}
+.prize-menu{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:680px;margin:16px auto}.prize-menu li{border:1px solid #a17255;border-radius:8px;padding:6px;color:#ffe5af}.prize-breakdown{font-size:.92rem;font-weight:500;color:var(--muted)}@media(max-width:540px){.prize-menu{grid-template-columns:1fr}}
+ .champion{text-align:center;overflow:hidden;background:radial-gradient(ellipse at center,#7c382b,#451b28 55%,#28121b) padding-box,repeating-linear-gradient(130deg,#fff3d4 0 11px,#b50d3d 11px 22px) border-box}.champion-content{position:relative;z-index:1}.champion h1{font-size:clamp(2.4rem,8vw,5.6rem);overflow-wrap:anywhere;color:#fff4bb;text-shadow:0 3px #8f4217,0 0 18px #ffa85688}.champion .actions{justify-content:center}.sparks{position:absolute;inset:0;pointer-events:none}.sparks span{position:absolute;left:var(--side);top:45%;color:#ffe59c;text-shadow:0 0 9px #ffa531;transform:rotate(var(--angle)) translateX(65px);opacity:.5;animation:spark-away 2s var(--delay) infinite ease-out both}@keyframes spark-away{0%{opacity:0;transform:rotate(var(--angle)) translateX(10px) scale(.5)}20%{opacity:1}90%,100%{opacity:0;transform:rotate(var(--angle)) translateX(clamp(70px,17vw,160px)) scale(.8)}}@media(prefers-reduced-motion:reduce){.sparks span{animation:none}}
+</style></head><body><div class="garland" aria-hidden="true"><i style="--bulb:#ff355e;--tilt:-14deg;--delay:-0.0s"></i><i style="--bulb:#ffcc57;--tilt:9deg;--delay:-0.25s"></i><i style="--bulb:#3df4a2;--tilt:16deg;--delay:-0.5s"></i><i style="--bulb:#43c5ff;--tilt:-7deg;--delay:-0.75s"></i><i style="--bulb:#fa75e5;--tilt:-14deg;--delay:-1.0s"></i><i style="--bulb:#ff355e;--tilt:9deg;--delay:-1.25s"></i><i style="--bulb:#ffcc57;--tilt:16deg;--delay:-1.5s"></i><i style="--bulb:#3df4a2;--tilt:-7deg;--delay:-1.75s"></i><i style="--bulb:#43c5ff;--tilt:-14deg;--delay:-0.0s"></i><i style="--bulb:#fa75e5;--tilt:9deg;--delay:-0.25s"></i><i style="--bulb:#ff355e;--tilt:16deg;--delay:-0.5s"></i><i style="--bulb:#ffcc57;--tilt:-7deg;--delay:-0.75s"></i><i style="--bulb:#3df4a2;--tilt:-14deg;--delay:-1.0s"></i><i style="--bulb:#43c5ff;--tilt:9deg;--delay:-1.25s"></i><i style="--bulb:#fa75e5;--tilt:16deg;--delay:-1.5s"></i><i style="--bulb:#ff355e;--tilt:-7deg;--delay:-1.75s"></i><i style="--bulb:#ffcc57;--tilt:-14deg;--delay:-0.0s"></i><i style="--bulb:#3df4a2;--tilt:9deg;--delay:-0.25s"></i><i style="--bulb:#43c5ff;--tilt:16deg;--delay:-0.5s"></i><i style="--bulb:#fa75e5;--tilt:-7deg;--delay:-0.75s"></i><i style="--bulb:#ff355e;--tilt:-14deg;--delay:-1.0s"></i><i style="--bulb:#ffcc57;--tilt:9deg;--delay:-1.25s"></i><i style="--bulb:#3df4a2;--tilt:16deg;--delay:-1.5s"></i><i style="--bulb:#43c5ff;--tilt:-7deg;--delay:-1.75s"></i><i style="--bulb:#fa75e5;--tilt:-14deg;--delay:-0.0s"></i><i style="--bulb:#ff355e;--tilt:9deg;--delay:-0.25s"></i><i style="--bulb:#ffcc57;--tilt:16deg;--delay:-0.5s"></i><i style="--bulb:#3df4a2;--tilt:-7deg;--delay:-0.75s"></i><i style="--bulb:#43c5ff;--tilt:-14deg;--delay:-1.0s"></i><i style="--bulb:#fa75e5;--tilt:9deg;--delay:-1.25s"></i><i style="--bulb:#ff355e;--tilt:16deg;--delay:-1.5s"></i><i style="--bulb:#ffcc57;--tilt:-7deg;--delay:-1.75s"></i></div><div class="snowfall" aria-hidden="true"><span style="--left:0%;--size:9px;--speed:11s;--delay:-0s">❄</span><span style="--left:29%;--size:16px;--speed:12s;--delay:-3s">❄</span><span style="--left:58%;--size:23px;--speed:13s;--delay:-6s">❄</span><span style="--left:87%;--size:14px;--speed:14s;--delay:-9s">❄</span><span style="--left:15%;--size:21px;--speed:15s;--delay:-12s">❄</span><span style="--left:44%;--size:12px;--speed:16s;--delay:-15s">❄</span><span style="--left:73%;--size:19px;--speed:17s;--delay:-1s">❄</span><span style="--left:1%;--size:10px;--speed:18s;--delay:-3s">❄</span><span style="--left:30%;--size:17px;--speed:19s;--delay:-5s">❄</span><span style="--left:59%;--size:24px;--speed:20s;--delay:-7s">❄</span><span style="--left:88%;--size:15px;--speed:21s;--delay:-9s">❄</span><span style="--left:16%;--size:22px;--speed:11s;--delay:-0s">❄</span><span style="--left:45%;--size:13px;--speed:12s;--delay:-0s">❄</span><span style="--left:74%;--size:20px;--speed:13s;--delay:-0s">❄</span><span style="--left:2%;--size:11px;--speed:14s;--delay:-0s">❄</span><span style="--left:31%;--size:18px;--speed:15s;--delay:-0s">❄</span><span style="--left:60%;--size:9px;--speed:16s;--delay:-0s">❄</span><span style="--left:89%;--size:16px;--speed:17s;--delay:-0s">❄</span><span style="--left:17%;--size:23px;--speed:18s;--delay:-0s">❄</span><span style="--left:46%;--size:14px;--speed:19s;--delay:-0s">❄</span><span style="--left:75%;--size:21px;--speed:20s;--delay:-0s">❄</span><span style="--left:3%;--size:12px;--speed:21s;--delay:-0s">❄</span><span style="--left:32%;--size:19px;--speed:11s;--delay:-0s">❄</span><span style="--left:61%;--size:10px;--speed:12s;--delay:-9s">❄</span><span style="--left:90%;--size:17px;--speed:13s;--delay:-7s">❄</span><span style="--left:18%;--size:24px;--speed:14s;--delay:-5s">❄</span><span style="--left:47%;--size:15px;--speed:15s;--delay:-3s">❄</span><span style="--left:76%;--size:22px;--speed:16s;--delay:-1s">❄</span><span style="--left:4%;--size:13px;--speed:17s;--delay:-16s">❄</span><span style="--left:33%;--size:20px;--speed:18s;--delay:-15s">❄</span><span style="--left:62%;--size:11px;--speed:19s;--delay:-14s">❄</span><span style="--left:91%;--size:18px;--speed:20s;--delay:-13s">❄</span><span style="--left:19%;--size:9px;--speed:21s;--delay:-12s">❄</span><span style="--left:48%;--size:16px;--speed:11s;--delay:-0s">❄</span><span style="--left:77%;--size:23px;--speed:12s;--delay:-6s">❄</span><span style="--left:5%;--size:14px;--speed:13s;--delay:-1s">❄</span><span style="--left:34%;--size:21px;--speed:14s;--delay:-10s">❄</span><span style="--left:63%;--size:12px;--speed:15s;--delay:-6s">❄</span><span style="--left:92%;--size:19px;--speed:16s;--delay:-2s">❄</span><span style="--left:20%;--size:10px;--speed:17s;--delay:-15s">❄</span><span style="--left:49%;--size:17px;--speed:18s;--delay:-12s">❄</span><span style="--left:78%;--size:24px;--speed:19s;--delay:-9s">❄</span><span style="--left:6%;--size:15px;--speed:20s;--delay:-6s">❄</span></div><main>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">🎄</span>Forró csoki, hideg nyomok<small>Karácsonyi filmkvíz</small></div><nav class="nav" aria-label="Nézetek" id="nav"></nav></header>
+<div id="screen"></div><p class="muted">A helyi próba egy eszközön fut. A telefonos játékhoz hozz létre élő szobát.</p>
+</main><script>
+const films = [["Reszkessetek, betörők!", "1990", "„Ki a fene az?!”  „A Kis Nérótól küldtek, uram, meghoztam a pizzát!” „Tedd le a küszöbre és tűnj a büdös francba!” „Oké… de hát mi lesz a pénzzel?” „Miféle pénzzel?” „Ugh… tudja, a pizzáért fizetni kell, uram!” (…) „Tartsd meg az aprót, te mocskos állat!”"], ["A Grincs", "2000", "„Még ha akarnék is menni, a napirendem nem engedi meg. Négy óra: sajnálni magam. Négy harminc: semmibe merengés. Öt óra: megoldás az éhínségre (tartsd titokban!). Öt óra harminc: aerobik. Hat harminc: vacsora velem. Ezt nem mondhatom le megint! Hét óra: küszködés az önutálattal. Tele vagyok.”"], ["Reszkessetek, betörők! 2. – Elveszve New Yorkban", "1992", "„Ne játszd meg magad, te bárkivel képes vagy hetyegni! Na jó… én hiszek neked… csak a gépfegyver nem! Borulj hát térdre, és úgy mondd, hogy szeretsz!  (…) „Kellemes karácsonyt, te mocskos állat! És boldog új évet!”"], ["Igazából szerelem", "2003", "„De most hadd mondjam el, remény vagy érdek nélkül, csak mert karácsony van (és karácsonykor igazat mondunk), számomra te vagy a tökéletesség. Boldog karácsonyt!”"], ["Télapu", "1994", "„Ha valami történik velem, vegye fel a kabátom. A rénszarvas tudja a dolgát.”"], ["Holiday", "2006", "„A filmekben többnyire van a főhősnő, és van a legjobb barátnője. Én tudom, hogy maga a főhősnő, azonban valamiért úgy viselkedik, mint a barátnő.” „Milyen igaz! Az ember legyen a saját életének a hősnője, a fenébe is!”"], ["Polar Expressz", "2004", "„Várjon! Hogy nézett ki az a valami? Látta őt?” „Nem én. Néha jó, ha azt hisszük el, amit látunk. De máskor bizony épp azok a legvalódibb dolgok, amelyeket nem látunk.”"], ["Hull a pelyhes", "1996", "„A felesége isteni süteményt csinált.” „Hogy mi? Ki mondta, hogy megeheti a süteményemet?” „Ne izguljon, én csak átjöttem egy kicsit segíteni. A felesége isteni cukrász!” „A feleségemmel szeretnék beszélni, nagyon kérem adja át neki a kagylót!” „Az a gyanúm, hogy éppen zuhanyozik, de ha akarja, megnézem!” „NE! Mármint nem kell, köszönöm, de mielőtt elmegy, mondja meg neki, hogy kések néhány percet, de ne aggódjon!” „Miért aggódna, hiszen itt vagyok én! Mmmm… ez a sütemény… erre a receptre vevő vagyok! „TEGYE LE AZT A SÜTEMÉNYT! MOST RÖGTÖN!”"], ["Mi a manó", "2003", "„Mit szeretnél karácsonyra?” „Ne mondd meg neki, mit kérsz, ez egy csaló!” „Hadd beszéljen a srác!” „Undorító vagy! Hogy vetemedhetsz ilyesmire? Tele a puttonyod hazugsággal!"], ["Drágán add az életed!", "1988", "„Azt hiszi, hogy van esélye ellenünk, Mr. Cowboy?” „Már hogyne lenne, te szarházi!”"], ["A hullahó-akció", "2024", "„Tegnap este, helyi idő szerint 11 óra körül, Piros Egyest, más néven Myriai Szent Miklóst, elrabolták az Északi-sarki bázisról.”"], ["Karácsonyi ének", "2009", "„Ki vagy te?” „Azt kérdezd, ki voltam!” (…) „Meg vagy láncolva. Miért?” „Ezt a láncot életemben kovácsoltam. Szemről szemre, méterről méterre.”"], ["Karácsonyi vakáció", "1989", "„Íme, előttünk 250 huzal egyenként 100 égővel, az annyi, mint 25.000 égő összesen, s mindegyik olasz import villogó!”"], ["Karácsonyi lidércnyomás", "1993", "„Hol vagyok?” „Most csodálkozol, ugye? Az idei karácsony miatt már ne fájjon a fejed. Vedd úgy, hogy szabadságon vagy. Lazíts kicsit, kapcsolódj ki. Ho-ho-ho!’"], ["Klaus – A karácsony titkos története", "2019", "„Mi a fenét művelsz?! Iskolába küldesz gyerekeket, hogy írni tanuljanak? Elment az eszed?!” (…) „Ezek a gyerekek rendes oktatás nélkül csak elkanászodnak! Mármint… bocs, álmodozó vagyok, de nem ezért csináljuk? Nem ezért lettél tanár? Hogy életeket változtass meg?”"], ["Az élet csodaszép", "1946", "“Ne feledd, hogy az az ember, akinek barátai vannak, nem lehet felesleges. Köszönöm a szárnyakat!”"], ["Karácsonyi krónikák", "2018", "„Ki ne lenne hájas, ha egy este megeszik egy tonna kekszet? Hát ki? Hát én!” „Nem is mondod, hogy ho-ho-ho?” „Én nem mondom, hogy ho-ho-ho. Ez mese. Álhír.”"], ["Nagykarácsony", "2021", "„Én mondtam a gyerekeknek, hogy Mária megcsalta Józsefet.” „Annyira tudtam!”"], ["Bunyó karácsonyig", "1994", "“Ide figyeljetek! Hosszú utat kell megtennetek. Rád bízom a térképet, nagyon figyeljétek az útirányt, ha oda akartok érni karácsonyra!” „Mindannyian együtt leszünk a nagymamánál, az életben először! Csodálatos lesz!”"], ["Szörnyecskék", "1984", "“Elfelejtettem elmondani a három fontos szabályt: nem szabad őt erős fénynek kitenni, a túl sok fény meg is ölheti, a félhomályt szereti. Másodszor: nem szabad, hogy vízzel érintkezzék, nem fürödhet és nem is ihat. De a harmadik szabály a legfontosabb: éjfél után egy falatot sem ehet!"]];
+const decoys = [[6,13],[4,6],[0,16],[5,4],[8,16],[3,12],[13,16],[12,4],[4,10],[0,18],[16,18],[13,15],[7,4],[11,14],[6,13],[11,5],[10,4],[3,5],[9,12],[13,0]];
+const prizes=[
+ {name:'mézeskalács',icon:'🍪'},
+ {name:'ropogós vajas keksz',icon:'🍪'},
+ {name:'duplán sült mandulás cantuccini',icon:'🥠'},
+ {name:'dió',icon:'🌰'}
+];
+const rounds = ['Nagyon könnyű','Közepes','Nehéz','Kifejezetten nehéz'];
+const letters = ['A','B','C'];
+const answerTimeMs=60000;
+let game, view, ticker, online;
+function reset(){
+ if(online){location.href=location.pathname;return;}
+ clearInterval(ticker);
+ game={index:0,phase:'lobby',teams:[],active:0,demo:false,deadline:0}; view='host'; render();
+}
+function element(tag,text,cls){
+ const node=document.createElement(tag); if(text) node.textContent=text; if(cls) node.className=cls; return node;
+}
+function button(label,action,cls){
+ const b=element('button',label,cls); b.type='button'; b.onclick=action; return b;
+}
+function change(phase){
+ if(online){online.transition(phase,game.index);return;}
+ clearInterval(ticker);
+ game.phase=phase;
+ render();
+}
+function startQuestion(){
+ if(game.phase!=='ready')return;
+ if(online){online.transition('open',game.index);return;}
+ game.deadline=Date.now()+answerTimeMs;
+ change('open');
+ ticker=setInterval(tick,100);
+}
+function tick(){
+ if(game.phase!=='open')return;
+ if(online){online.settle();updateClock();return;}
+ if(Date.now()>=game.deadline){
+  reveal();
+  return;
+ }
+ updateClock();
+}
+function updateClock(){
+ const clock=document.getElementById('clock');
+ if(!clock)return;
+ const seconds=Math.max(0,Math.ceil((game.deadline-(online?online.now():Date.now()))/1000));
+ clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ clock.className=seconds<=10?'timer urgent':'timer';
+}
+function reveal(){
+ const round=Math.floor(game.index/5);
+ for(const team of game.teams)if(team.answer===game.index)team.prizes[round]++;
+ change('reveal');
+}
+function points(team){return team.prizes.reduce((sum,count,round)=>sum+count*(round+1),0);}
+function tally(team){return prizes.map((prize,round)=>team.prizes[round]+' × '+prize.name).join(' · ');}
+function total(team){return team.name+' – '+points(team)+' pont';}
+function scoreboard(card){
+ const list=element('ul','','score');
+ for(const team of [...game.teams].sort((a,b)=>points(b)-points(a))){
+  const row=element('li');
+  row.append(element('strong',total(team)),element('div',tally(team),'prize-breakdown'));
+  list.append(row);
+ }
+ card.append(list);
+}
+function next(){
+ if(game.phase!=='reveal')return;
+ if(game.index===19){change('end');return;}
+ if(online){online.transition('open',game.index+1);return;}
+ game.index++;
+ for(const team of game.teams)team.answer=null;
+ game.phase='ready';
+ startQuestion();
+}
+function pick(index){
+ tick();
+ const team=game.teams[game.active];
+ if(game.phase!=='open'||!team||team.answer!==null)return;
+ if(online){online.answer(game.index,options().indexOf(index));return;}
+ team.answer=index;
+ if(game.teams.every(item=>item.answer!==null)){reveal();return;}
+ render();
+}
+function options(question=game.index){
+ const choices=decoys[question].slice();
+ choices.splice((question*5+1)%3,0,question);
+ return choices;
+}
+function teamEntry(){
+  const entry=element('div','','entry');
+  const input=element('input');
+  input.autocomplete='off';input.placeholder='Csapatnév (opcionális)';
+  input.setAttribute('aria-label','Csapatnév');input.maxLength=32;
+  const join=()=>{
+   if(game.phase!=='lobby')return;
+   const name=input.value.trim()||'Próbacsapat '+(game.teams.length+1);
+   game.active=game.teams.push({name,answer:null,prizes:[0,0,0,0]})-1;
+   render();
+  };
+  input.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&!event.isComposing){event.preventDefault();join();}
+  });
+  entry.append(input,button('Csatlakozom',join,'primary'));
+  return entry;
+}
+function startDemo(){
+ if(game.phase!=='lobby'||online)return;
+ game.demo=true;
+ if(!game.teams.length)game.teams.push({name:'Próbacsapat',answer:null,prizes:[0,0,0,0]});
+ view='team';
+ change('ready');
+ startQuestion();
+}
+function renderLobby(card){
+ card.classList.add('lobby');
+ card.append(
+  element('h1','A Jézuska is szeret filmezni!'),
+  element('p','Idén a Jézuska is leül egy bögre forró csokival, és kíváncsi, hány karácsonyi klasszikust ismertek fel egy idézetből.','lobby-lead'),
+  element('p','Az első kör még pihe-puha mézeskalács, aztán a Jézuska egyre keményebb finomságokat tesz a fa alá.','lobby-lead'),
+  element('p','Összesen húsz film vár rátok. Minden idézethez három cím közül választhattok, és egy percetek van összesúgni. Ha minden csapat válaszolt, rögtön kiderül a megoldás. Minden találatért az adott kör finomsága jár, virtuálisan.','lobby-rules')
+ );
+ const menu=element('ul','','prize-menu');
+ prizes.forEach((prize,round)=>menu.append(element('li',(round*5+1)+'–'+(round*5+5)+'. kérdés · '+prize.name+' ('+(round+1)+' pont)')));
+ card.append(menu);
+ const count=game.teams.length;
+ const status=element('p',count?count+' csapat csatlakozott.':'Várjuk a csapatokat.','label');
+ status.setAttribute('role','status');card.append(status);
+ if(count)card.append(element('p',game.teams.map(team=>team.name).join(' · '),'muted'));
+ const actions=element('div','','actions');
+ if(view==='host'){
+  const start=button('Start',()=>{if(game.teams.length)change('ready');},'primary');
+  start.disabled=!count;
+  actions.append(start);
+  if(!online)actions.append(button('Kipróbálom csatlakozás nélkül',startDemo));
+  card.append(actions);
+ }else if(view==='team'){
+  if(!online)card.append(teamEntry());
+  if(!online&&!count)card.append(button('Kipróbálom csatlakozás nélkül',startDemo));
+ }
+}
+function renderChampion(card){
+ card.classList.add('champion');
+ const best=Math.max(...game.teams.map(points));
+ const winners=game.teams.filter(team=>points(team)===best);
+ const sparks=element('div','','sparks');
+ sparks.setAttribute('aria-hidden','true');
+ for(let i=0;i<32;i++){
+  const spark=element('span',i%3===0?'✧':'✦');
+  spark.style.setProperty('--angle',((i%16)*22.5)+'deg');
+  spark.style.setProperty('--side',i<16?'23%':'77%');
+  spark.style.setProperty('--delay',(-i%8*.24)+'s');
+  sparks.append(spark);
+ }
+ card.append(sparks);
+ const content=element('div','','champion-content');
+ content.append(
+  element('p',winners.length===1?'A karácsonyi filmek bajnoka':'A karácsonyi filmek bajnokai','label'),
+  element('h1',winners.map(team=>team.name).join(' és ')),
+  element('p',best+' pont','score'),
+  element('p','A Jézuska nagyon elégedett. Még a forró csokiját is letette, hogy megtapsoljon benneteket!','lobby-lead')
+ );
+ const actions=element('div','','actions');
+ if(!online||online.role==='host')actions.append(button('Vissza az eredményekhez',()=>change('end')));
+ if(view==='host'||game.demo)actions.append(button('Új játék',reset,'primary'));
+ content.append(actions);
+ card.append(content);
+}
+function render(){
+ document.body.dataset.view=view;
+ const nav=document.getElementById('nav');nav.replaceChildren();
+ for(const [key,label] of [['host','Játékvezető'],['screen','Kivetítő'],['team','Csapattelefon']]){
+  if(online&&(online.role!=='host'||key==='team'))continue;
+  const b=button(label,()=>{view=key;render();});b.setAttribute('aria-pressed',String(view===key));nav.append(b);
+ }
+ const root=document.getElementById('screen');
+ const card=element('section','','stage');root.replaceChildren(card);
+ card.setAttribute('aria-label','Játéktér');
+ const trim=element('div','','festive-trim');
+ trim.setAttribute('aria-hidden','true');
+ trim.append(element('span','🎁'),element('span','✦ ❄ ✦'),element('span','🎄'));
+ card.append(trim);
+ const error=element('p','','muted');error.id='online-error';error.setAttribute('role','status');card.append(error);
+ if(online&&game.phase==='lobby'){
+  card.append(element('p','Szobakód: '+online.code,'score'));
+  if(view!=='team'){
+   const join=new URL(location.href);join.search='?room='+online.code;
+   const link=element('a','Csapatok belépési linkje');link.href=join.href;link.target='_blank';link.rel='noopener';card.append(link);
+   const display=new URL(join);display.searchParams.set('view','screen');
+   const screenLink=element('a','Kivetítő megnyitása');screenLink.href=display.href;screenLink.target='_blank';screenLink.rel='noopener';screenLink.style.marginInline='1em';card.append(screenLink);
+   card.append(button('Link másolása',async()=>{try{await navigator.clipboard.writeText(join.href);error.textContent='A link a vágólapra került.';}catch{error.textContent=join.href;}}));
+  }
+ }else if(!online&&game.phase==='lobby'&&!game.demo){
+  const code=new URLSearchParams(location.search).get('room');
+  if(code&&new URLSearchParams(location.search).get('view')==='screen'){card.append(element('h1','Kivetítő'),button('Kivetítő csatlakoztatása',()=>connectOnline(code,'screen'),'primary'));return;}
+  if(code){renderJoin(card,code);return;}
+  if(view==='host')card.append(button('Élő szoba létrehozása',()=>connectOnline('', 'host')));
+ }
+ if(game.phase==='lobby'){renderLobby(card);return;}
+ if(game.phase==='champion'){renderChampion(card);return;}
+ if(game.phase==='end'){
+  card.append(element('h1','Végeredmény'));scoreboard(card);
+  const actions=element('div','','actions');
+  if(game.teams.length&&(!online||online.role==='host'))actions.append(button('Bajnokavatás',()=>change('champion'),'primary'));
+  if(view==='host'||game.demo)actions.append(button('Új játék',reset));
+  card.append(actions);return;
+ }
+ const current=films[game.index];
+ const round=Math.floor(game.index/5);
+ const prize=prizes[round];
+ const team=game.teams[game.active];
+ const submitted=game.submitted??game.teams.filter(item=>item.answer!==null).length;
+ card.append(element('p',(game.index+1)+' / 20 · '+rounds[round],'label'));
+ card.append(element('h1','Melyik filmből idézünk?'));
+ if(game.phase==='open'){
+  const clock=element('div','','timer');clock.id='clock';clock.setAttribute('role','timer');clock.setAttribute('aria-label','A válaszadásból hátralévő idő');card.append(clock);updateClock();
+ }
+ if(view!=='team'||game.demo)card.append(element('blockquote',current[2]));
+ if(view==='team'&&team){
+  if(!online&&game.teams.length>1){
+   const switcher=element('div','','nav');
+   switcher.setAttribute('aria-label','Próbacsapat választása');
+   game.teams.forEach((item,index)=>{
+    const choice=button(item.name+(item.answer!==null?' ✓':''),()=>{game.active=index;render();});
+    choice.setAttribute('aria-pressed',String(index===game.active));switcher.append(choice);
+   });
+   card.append(switcher);
+  }
+  card.append(element('p',team.name,'score'));
+  if(game.phase==='ready'&&game.demo)card.append(button('Próbakérdés indítása',()=>{game.demo=true;startQuestion();},'primary'));
+ }
+ if(view==='host'||(view==='team'&&team)){
+  const group=element('div','','answers');
+  options().forEach((index,pos)=>{
+   const film=films[index];
+   const state=game.phase==='reveal'?(index===game.index?' correct':team?.answer===index?' wrong':''):'';
+   const b=button(letters[pos]+' · '+film[0]+' ('+film[1]+')',()=>pick(index),'answer'+state);
+   b.disabled=view==='host'||game.phase!=='open'||team?.answer!==null;
+   if(team?.answer===index)b.setAttribute('aria-pressed','true');
+   group.append(b);
+  });
+  card.append(group);
+ }
+ const status=element('p','','muted');status.setAttribute('role','status');
+ const messages={ready:'A válaszadás hamarosan indul.',open:view==='team'&&team&&team.answer!==null?'A válasz rögzítve.':online&&online.role!=='host'?'A válaszadás folyamatban van.':submitted+' / '+game.teams.length+' csapat válaszolt.',reveal:'Helyes válasz · '+current[0]+' ('+current[1]+')'};
+ status.textContent=messages[game.phase];
+ if(game.phase==='reveal')status.className='reveal-message';
+ card.append(status);
+ if(view==='team'&&game.demo){
+  if(game.phase==='reveal')card.append(button(game.index===19?'Végeredmény':'Következő kérdés',next,'primary'));
+ }
+ if(game.phase==='reveal'&&team&&view==='team'){
+  if(team.answer===game.index){
+   const reward=element('p','','reward');
+   const icon=element('span',prize.icon,'cookie-icon');icon.setAttribute('aria-hidden','true');
+   reward.append(icon,element('span','+1 '+prize.name+' ('+(round+1)+' pont)'));card.append(reward);
+  }
+  card.append(element('p',total(team),'score'),element('p',tally(team),'prize-breakdown'));
+ }
+ if(game.phase==='reveal'&&view!=='team'&&(game.index+1)%5===0)scoreboard(card);
+ const progress=element('div','','progress');progress.setAttribute('aria-hidden','true');
+ for(let i=0;i<20;i++)progress.append(element('span','',i<=game.index?'done':''));
+ card.append(progress);
+ if(view==='host'){
+  const actions=element('div','','actions');
+  if(game.phase==='ready')actions.append(button('Válaszadás indítása',startQuestion,'primary'));
+  if(game.phase==='reveal')actions.append(button(game.index===19?'Végeredmény':'Következő kérdés',next,'primary'));
+  if(game.phase!=='open')actions.append(button('Játék lezárása',()=>change('end')));root.append(actions);
+ }
+}
+function connectOnline(code,role,name){
+ const status=document.getElementById('online-error');
+ if(!window.connectQuiz){status.textContent='A Firebase nem töltődött be. Frissítsd az oldalt.';return;}
+ status.textContent='Csatlakozás…';
+ window.connectQuiz(code,role,name);
+}
+function renderJoin(card,code){
+ card.append(element('h1','Csatlakozás a játékhoz'),element('p','Szobakód: '+code,'label'));
+ const entry=element('div','','entry');
+ const input=element('input');input.placeholder='Csapatnév';input.maxLength=32;input.setAttribute('aria-label','Csapatnév');
+ const join=()=>{
+  const name=input.value.trim();
+  if(!name){document.getElementById('online-error').textContent='Írjatok be egy csapatnevet.';input.focus();return;}
+  if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){document.getElementById('online-error').textContent='Érvénytelen szobakód.';return;}
+  connectOnline(code,'team',name);
+ };
+ input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing)join();});
+ entry.append(input,button('Csatlakozom',join,'primary'));card.append(entry);
+}
+window.quizOnline={
+ correctPosition:index=>options(index).indexOf(index),
+ optionsFor:options,
+ update(controller,state){
+  if(!online){online=controller;view=online.role==='host'?'host':online.role;}
+  clearInterval(ticker);
+  Object.assign(game,state);render();
+  if(game.phase==='open'){ticker=setInterval(tick,100);tick();}
+ }
+};
+reset();
+</script><script type="module" src="./online.js"></script></body></html>
