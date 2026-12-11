@@ -86,7 +86,29 @@ header button[aria-pressed=true]{background:#9e1d40}
 <div id="screen"></div><p class="muted"></p>
 </main><script>
 const films = [["Reszkessetek, betörők!", "1990", "„Ki a fene az?!”  „A Kis Nérótól küldtek, uram, meghoztam a pizzát!” „Tedd le a küszöbre és tűnj a büdös francba!” „Oké… de hát mi lesz a pénzzel?” „Miféle pénzzel?” „Ugh… tudja, a pizzáért fizetni kell, uram!” (…) „Tartsd meg az aprót, te mocskos állat!”"], ["A Grincs", "2000", "„Még ha akarnék is menni, a napirendem nem engedi meg. Négy óra: sajnálni magam. Négy harminc: semmibe merengés. Öt óra: megoldás az éhínségre (tartsd titokban!). Öt óra harminc: aerobik. Hat harminc: vacsora velem. Ezt nem mondhatom le megint! Hét óra: küszködés az önutálattal. Tele vagyok.”"], ["Reszkessetek, betörők! 2. – Elveszve New Yorkban", "1992", "„Ne játszd meg magad, te bárkivel képes vagy hetyegni! Na jó… én hiszek neked… csak a gépfegyver nem! Borulj hát térdre, és úgy mondd, hogy szeretsz!  (…) „Kellemes karácsonyt, te mocskos állat! És boldog új évet!”"], ["Igazából szerelem", "2003", "„De most hadd mondjam el, remény vagy érdek nélkül, csak mert karácsony van (és karácsonykor igazat mondunk), számomra te vagy a tökéletesség. Boldog karácsonyt!”"], ["Télapu", "1994", "„Ha valami történik velem, vegye fel a kabátom. A rénszarvas tudja a dolgát.”"], ["Holiday", "2006", "„A filmekben többnyire van a főhősnő, és van a legjobb barátnője. Én tudom, hogy maga a főhősnő, azonban valamiért úgy viselkedik, mint a barátnő.” „Milyen igaz! Az ember legyen a saját életének a hősnője, a fenébe is!”"], ["Polar Expressz", "2004", "„Várjon! Hogy nézett ki az a valami? Látta őt?” „Nem én. Néha jó, ha azt hisszük el, amit látunk. De máskor bizony épp azok a legvalódibb dolgok, amelyeket nem látunk.”"], ["Hull a pelyhes", "1996", "„A felesége isteni süteményt csinált.” „Hogy mi? Ki mondta, hogy megeheti a süteményemet?” „Ne izguljon, én csak átjöttem egy kicsit segíteni. A felesége isteni cukrász!” „A feleségemmel szeretnék beszélni, nagyon kérem adja át neki a kagylót!” „Az a gyanúm, hogy éppen zuhanyozik, de ha akarja, megnézem!” „NE! Mármint nem kell, köszönöm, de mielőtt elmegy, mondja meg neki, hogy kések néhány percet, de ne aggódjon!” „Miért aggódna, hiszen itt vagyok én! Mmmm… ez a sütemény… erre a receptre vevő vagyok! „TEGYE LE AZT A SÜTEMÉNYT! MOST RÖGTÖN!”"], ["Mi a manó", "2003", "„Mit szeretnél karácsonyra?” „Ne mondd meg neki, mit kérsz, ez egy csaló!” „Hadd beszéljen a srác!” „Undorító vagy! Hogy vetemedhetsz ilyesmire? Tele a puttonyod hazugsággal!"], ["Drágán add az életed!", "1988", "„Azt hiszi, hogy van esélye ellenünk, Mr. Cowboy?” „Már hogyne lenne, te szarházi!”"], ["A hullahó-akció", "2024", "„Tegnap este, helyi idő szerint 11 óra körül, Piros Egyest, más néven Myriai Szent Miklóst, elrabolták az Északi-sarki bázisról.”"], ["Karácsonyi ének", "2009", "„Ki vagy te?” „Azt kérdezd, ki voltam!” (…) „Meg vagy láncolva. Miért?” „Ezt a láncot életemben kovácsoltam. Szemről szemre, méterről méterre.”"], ["Karácsonyi vakáció", "1989", "„Íme, előttünk 250 huzal egyenként 100 égővel, az annyi, mint 25.000 égő összesen, s mindegyik olasz import villogó!”"], ["Karácsonyi lidércnyomás", "1993", "„Hol vagyok?” „Most csodálkozol, ugye? Az idei karácsony miatt már ne fájjon a fejed. Vedd úgy, hogy szabadságon vagy. Lazíts kicsit, kapcsolódj ki. Ho-ho-ho!’"], ["Klaus – A karácsony titkos története", "2019", "„Mi a fenét művelsz?! Iskolába küldesz gyerekeket, hogy írni tanuljanak? Elment az eszed?!” (…) „Ezek a gyerekek rendes oktatás nélkül csak elkanászodnak! Mármint… bocs, álmodozó vagyok, de nem ezért csináljuk? Nem ezért lettél tanár? Hogy életeket változtass meg?”"], ["Az élet csodaszép", "1946", "“Ne feledd, hogy az az ember, akinek barátai vannak, nem lehet felesleges. Köszönöm a szárnyakat!”"], ["Karácsonyi krónikák", "2018", "„Ki ne lenne hájas, ha egy este megeszik egy tonna kekszet? Hát ki? Hát én!” „Nem is mondod, hogy ho-ho-ho?” „Én nem mondom, hogy ho-ho-ho. Ez mese. Álhír.”"], ["Nagykarácsony", "2021", "„Én mondtam a gyerekeknek, hogy Mária megcsalta Józsefet.” „Annyira tudtam!”"], ["Bunyó karácsonyig", "1994", "“Ide figyeljetek! Hosszú utat kell megtennetek. Rád bízom a térképet, nagyon figyeljétek az útirányt, ha oda akartok érni karácsonyra!” „Mindannyian együtt leszünk a nagymamánál, az életben először! Csodálatos lesz!”"], ["Szörnyecskék", "1984", "“Elfelejtettem elmondani a három fontos szabályt: nem szabad őt erős fénynek kitenni, a túl sok fény meg is ölheti, a félhomályt szereti. Másodszor: nem szabad, hogy vízzel érintkezzék, nem fürödhet és nem is ihat. De a harmadik szabály a legfontosabb: éjfél után egy falatot sem ehet!"]];
-const decoys = [[6,13],[4,6],[0,16],[5,4],[8,16],[3,12],[13,16],[12,4],[4,10],[0,18],[16,18],[13,15],[7,4],[11,14],[6,13],[11,5],[10,4],[3,5],[9,12],[13,0]];
+const decoys = [
+  [["Dennis, a komisz karácsonya", "2007"], ["Reszkessetek, betörők! 3.", "1997"]],
+  [["A fiú, akit Karácsonynak hívnak", "2021"], ["Kedves Télapó", "2024"]],
+  [["Reszkessetek, betörők! 4.", "2002"], ["Hivatali karácsony", "2016"]],
+  [["Múlt karácsony", "2019"], ["Kőkemény család", "2005"]],
+  [["Karácsony Artúr", "2011"], ["Noelle: A Télapó lánya", "2019"]],
+  [["Szerelem a végzeten", "2001"], ["Aludj csak, én álmodom", "1995"]],
+  [["A csillag", "2017"], ["Mickey egér – Volt egyszer egy karácsony", "1999"]],
+  [["Kelekótya karácsony", "2004"], ["Négy karácsony", "2008"]],
+  [["Télapu 2. – Veszélyben a karácsony", "2002"], ["A pót télapó", "2001"]],
+  [["Halálos fegyver", "1987"], ["Batman visszatér", "1992"]],
+  [["A Mikulás-mentőakció", "2013"], ["Karácsonyi krónikák 2.", "2020"]],
+  [["Szellemes karácsony", "1988"], ["A karácsony lovagja", "2019"]],
+  [["Kiskarácsony mindenáron", "2006"], ["Káosz karácsonyra", "2015"]],
+  [["Télapu 3. – A szánbitorló", "2006"], ["Ernest megmenti a karácsonyt", "1988"]],
+  [["Azon a karácsonyon", "2024"], ["Csoda New Yorkban", "1994"]],
+  [["A püspök felesége", "1947"], ["Kinek a papné", "1996"]],
+  [["Télbratyó", "2007"], ["Vérapó", "2022"]],
+  [["Emma karácsonya", "2025"], ["A születés", "2006"]],
+  [["Három keresztapa", "1948"], ["Karácsony a farmon", "2022"]],
+  [["Krampusz", "2015"], ["Fekete karácsony", "2006"]],
+];
+const answerFilms = [...films, ...decoys.flat()];
 const prizes=[
  {name:'mézeskalács',icon:'🍪'},
  {name:'ropogós vajas keksz',icon:'🍪'},
@@ -173,7 +195,8 @@ function pick(index){
  render();
 }
 function options(question=game.index){
- const choices=decoys[question].slice();
+ const firstDecoy=films.length+question*2;
+ const choices=[firstDecoy,firstDecoy+1];
  choices.splice((question*5+1)%3,0,question);
  return choices;
 }
@@ -1583,7 +1606,7 @@ function render(){
  if(view==='host'||(view==='team'&&team)){
   const group=element('div','','answers');
   options().forEach((index,pos)=>{
-   const film=films[index];
+   const film=answerFilms[index];
    const state=game.phase==='reveal'?(index===game.index?' correct':team?.answer===index?' wrong':''):'';
    const b=button(letters[pos]+' · '+film[0]+' ('+film[1]+')',()=>pick(index),'answer'+state);
    b.disabled=view==='host'||game.phase!=='open'||team?.answer!==null;
